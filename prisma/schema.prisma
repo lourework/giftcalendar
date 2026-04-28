@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CalendarStatus {
+  draft
+  sent
+  completed
+}
+
+model Calendar {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  giverName     String
+  giverEmail    String
+  receiverName  String
+  receiverEmail String
+  finalDate     DateTime
+  totalGifts    Int
+  title         String         @default("")
+  message       String         @default("")
+  bgColor       String         @default("soft-linen")
+  fontStyle     String         @default("gochi-hand")
+  fontColor     String         @default("strawberry-red")
+  stickers      Json           @default("[]")
+  status        CalendarStatus @default(draft)
+  createdAt     DateTime       @default(now())
+  gifts         Gift[]
+}
+
+model Gift {
+  id         String     @id @default(cuid())
+  calendarId String
+  calendar   Calendar   @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  position   Int
+  unlockDate DateTime
+  icon       String     @default("🎁")
+  message    String     @default("")
+  link       String?
+  couponUrl  String?
+  isOpened   Boolean    @default(false)
+  openedAt   DateTime?
+  reactions  Reaction[]
+}
+
+model Reaction {
+  id              String   @id @default(cuid())
+  giftId          String
+  gift            Gift     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+  receiverMessage String
+  sentAt          DateTime @default(now())
+}

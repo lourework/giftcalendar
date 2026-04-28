@@ -1,65 +1,92 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const PREVIEW_CARDS = [
+  { icon: "🎬", date: "Apr 20", state: "opened" },
+  { icon: "🌸", date: "Apr 21", state: "opened" },
+  { icon: "🎟️", date: "Apr 22", state: "unlockable" },
+  { icon: "🎁", date: "Apr 23", state: "locked" },
+] as const;
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen flex items-start justify-center px-4 py-16">
+      <div className="w-full max-w-[940px] bg-white rounded-3xl shadow-xl overflow-hidden">
+        {/* Logo */}
+        <div className="flex justify-center pt-10 pb-6 border-b border-gray-100">
+          <span className="text-2xl font-bold tracking-tight text-gray-800">
+            🎁 Gift Calendar
+          </span>
+        </div>
+
+        {/* Hero */}
+        <div className="flex flex-col items-center text-center px-10 py-16 gap-6">
+          <h1 className="text-5xl font-bold text-gray-900 leading-tight max-w-xl">
+            Give gifts one day at a time
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl text-gray-500 max-w-md">
+            Like an Advent calendar, but for the people you love most.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <Link
+            href="/create"
+            className="mt-4 inline-flex items-center gap-2 bg-[#e34041] text-white text-lg font-semibold px-8 py-4 rounded-2xl shadow-md hover:bg-[#c73233] transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Create a Calendar
+          </Link>
+
+          {/* Preview grid */}
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            {PREVIEW_CARDS.map((card) => (
+              <div
+                key={card.date}
+                className={`
+                  relative flex flex-col items-center justify-center gap-2
+                  w-36 h-40 rounded-2xl border-2 shadow-sm
+                  ${
+                    card.state === "opened"
+                      ? "border-gray-200 bg-gray-50 opacity-70"
+                      : card.state === "unlockable"
+                      ? "border-[#e34041] bg-white pulse-ring"
+                      : "border-gray-200 bg-gray-50 opacity-50"
+                  }
+                `}
+              >
+                <span className="text-4xl">{card.icon}</span>
+                <span className="text-sm font-medium text-gray-500">{card.date}</span>
+                {card.state === "opened" && (
+                  <span className="absolute top-2 right-2 text-green-500 text-sm font-bold">✓</span>
+                )}
+                {card.state === "locked" && (
+                  <span className="text-gray-400">🔒</span>
+                )}
+                {card.state === "unlockable" && (
+                  <span className="text-xs font-semibold text-[#e34041] animate-pulse">
+                    Open me!
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* Feature strip */}
+        <div className="grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100">
+          {[
+            { icon: "🗓️", title: "Any occasion", desc: "Birthday, anniversary, or just because." },
+            { icon: "🎨", title: "Fully customized", desc: "Colors, fonts, stickers — made with love." },
+            { icon: "💌", title: "Shared by link", desc: "No account needed. Just a magical URL." },
+          ].map((f) => (
+            <div
+              key={f.title}
+              className="flex flex-col items-center text-center px-8 py-10 gap-2"
+            >
+              <span className="text-3xl">{f.icon}</span>
+              <h3 className="font-semibold text-gray-800">{f.title}</h3>
+              <p className="text-sm text-gray-500">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
   );
 }
